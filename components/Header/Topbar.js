@@ -30,6 +30,13 @@ export default function Topbar(props) {
               <Nav.Link href="/">{TheLang.Topbar.home}</Nav.Link>
               <Nav.Link href="/#getstarted">{TheLang.Topbar.getstarted}</Nav.Link>
               <Nav.Link href="/faq">{TheLang.Topbar.faq}</Nav.Link>
+              <NavDropdown title="Intelligence" id="smrt16-intelligence-menu">
+                <NavDropdown.Item href="https://intelligence.smrt16.co.za/">Intelligence Home</NavDropdown.Item>
+                <NavDropdown.Item href="https://intelligence.smrt16.co.za/explorer">Blockchain Explorer</NavDropdown.Item>
+                <NavDropdown.Item href="https://intelligence.smrt16.co.za/explorer#address-intelligence">Address Intelligence</NavDropdown.Item>
+                <NavDropdown.Item href="https://intelligence.smrt16.co.za/explorer#contract-inspection">Contract Inspector</NavDropdown.Item>
+                <NavDropdown.Item href="https://intelligence.smrt16.co.za/verify">Report Verification</NavDropdown.Item>
+              </NavDropdown>
             </Nav>
           </Navbar.Collapse>
           <Navbar.Toggle aria-controls="top-navbar-nav" />
