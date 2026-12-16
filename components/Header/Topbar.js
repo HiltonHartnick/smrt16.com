@@ -1,56 +1,38 @@
-import React, { useContext, useState } from "react";
-import { Container, Image, Nav, Navbar, NavDropdown } from "react-bootstrap";
+import React, { useState } from "react";
 
-import { SMRT16Context } from "../SMRT16Context";
-import { TheLang } from "../../data/lang.js";
-import ConnectWalletButton from "../ConnectWalletButton";
-import NoSSR from "react-no-ssr";
+const intelligenceUrl = "https://intelligence.smrt16.co.za/";
 
-export const TopbarContext = React.createContext();
-
-export default function Topbar(props) {
-  const { r } = useContext(SMRT16Context);
+export default function Topbar() {
+  const [open, setOpen] = useState(false);
+  const closeMenu = () => setOpen(false);
 
   return (
-    <header>
-      <Navbar expand="lg">
-        <Container style={{ padding: "0px 12px" }}>
-          <Nav >
-            <Navbar.Brand href="/"><Image
-              src="/assets/smrt16-with-text-logo.png"
-              alt="SMRT16"
-              layout="fixed"
-              width={140}
-              height={50}
-            /></Navbar.Brand>
-          </Nav>
-
-          <Navbar.Collapse id="top-navbar-nav" >
-            <Nav className="me-auto">
-              <Nav.Link href="/">{TheLang.Topbar.home}</Nav.Link>
-              <Nav.Link href="/#getstarted">{TheLang.Topbar.getstarted}</Nav.Link>
-              <Nav.Link href="/faq">{TheLang.Topbar.faq}</Nav.Link>
-              <NavDropdown title="Intelligence" id="smrt16-intelligence-menu">
-                <NavDropdown.Item href="https://intelligence.smrt16.co.za/">Intelligence Home</NavDropdown.Item>
-                <NavDropdown.Item href="https://intelligence.smrt16.co.za/explorer">Blockchain Explorer</NavDropdown.Item>
-                <NavDropdown.Item href="https://intelligence.smrt16.co.za/explorer#address-intelligence">Address Intelligence</NavDropdown.Item>
-                <NavDropdown.Item href="https://intelligence.smrt16.co.za/explorer#contract-inspection">Contract Inspector</NavDropdown.Item>
-                <NavDropdown.Item href="https://intelligence.smrt16.co.za/verify">Report Verification</NavDropdown.Item>
-              </NavDropdown>
-            </Nav>
-          </Navbar.Collapse>
-          <Navbar.Toggle aria-controls="top-navbar-nav" />
-          <Nav className="justify-content-end" >
-            <Nav.Item>
-          
-              <NoSSR><ConnectWalletButton /></NoSSR>
-            </Nav.Item>
-          </Nav>
-
-          
-        </Container>
-      </Navbar>
+    <header className="s16-header">
+      <div className="s16-nav-wrap">
+        <a className="s16-brand" href="/" aria-label="SMRT16 home">
+          <span className="s16-brand-mark">S16</span>
+          <span className="s16-brand-name">SMRT16<small>TECHNOLOGY & SECURITY</small></span>
+        </a>
+        <button
+          className={`s16-menu-toggle${open ? " is-open" : ""}`}
+          type="button"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
+          aria-controls="s16-primary-navigation"
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span /><span /><span />
+        </button>
+        <nav id="s16-primary-navigation" className={`s16-navigation${open ? " is-open" : ""}`} aria-label="Primary navigation">
+          <a href="/" onClick={closeMenu}>Home</a>
+          <a href="/#products" onClick={closeMenu}>Platforms</a>
+          <a href="/#security-firewall" onClick={closeMenu}>Security Firewall</a>
+          <a href={intelligenceUrl} onClick={closeMenu}>Digital Asset Intelligence</a>
+          <a href="/faq" onClick={closeMenu}>FAQ</a>
+          <a href="/terms" onClick={closeMenu}>Legal</a>
+          <a className="s16-nav-contact" href="mailto:dev@smrt16.com" onClick={closeMenu}>Contact</a>
+        </nav>
+      </div>
     </header>
   );
-
 }

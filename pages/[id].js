@@ -1,70 +1,13 @@
-import { Skeleton } from "@mui/material";
-import { useRouter } from "next/router";
-import { useContext, useEffect, useState } from "react";
-import { Alert, Card, Container } from "react-bootstrap";
-import ErrorsDisplay from "../components/ErrorsDisplay";
-import Footer from "../components/Footer";
-import Header from "../components/Header/Header";
+import Head from "next/head";
 import Topbar from "../components/Header/Topbar";
-import MyContent from "../components/ID/MyContent";
-import TheirsContent from "../components/ID/TheirsContent";
-import RedirectWrapper from "../components/RedirectWrapper";
-import { SMRT16Context } from "../components/SMRT16Context";
-import { TheLang } from "../data/lang";
+import Footer from "../components/Footer";
 
-export default function IDPage() {
-  const router = useRouter();
-  const { id } = router.query;
-  const context = useContext(SMRT16Context);
-
-
-
-  useEffect(() => {
-    
-    if (id && context.r.id != id) {
-      console.log('let context to know about the navigation');
-      context.SMRT16dispatch({ id });
-      let a = [];
-      for (let i = 0; i < context.r.errors.length; i++) {
-        const element = context.r.errors[i];
-
-      }
-    }
-  }, [context,id]);
-
+export default function RetiredLegacyRoute() {
   return (
     <>
-      <Header />
-      <Topbar id={id} />
-      <RedirectWrapper id={id}>
-        <Container>
-
-          <ErrorsDisplay />
-
-          {!id || !context.r.isPolygon ? <>
-
-            {!context.r.isPolygon && <Card>
-              <Card.Body>
-                <div className="notPolygon">{TheLang.walletPolygonConnectionNeeded}</div>
-              </Card.Body>
-            </Card>}
-
-            <Skeleton />
-          </> : <>
-            <div style={{ minHeight: "80vh" }}>
-              {context.r.addr ? <>
-                {context.r.isMyPage ? <>
-                  <MyContent />
-                </> : <>
-                  <TheirsContent />
-                </>}
-              </> : <>
-                <Skeleton count={8} />
-              </>}
-            </div>
-          </>}
-        </Container>
-      </RedirectWrapper>
+      <Head><title>Legacy route retired | SMRT16</title><meta name="robots" content="noindex,nofollow" /></Head>
+      <Topbar />
+      <main className="s16-site s16-inner-page"><section className="s16-section"><div className="s16-container s16-not-found"><p className="s16-eyebrow">LEGACY FEATURE RETIRED</p><h1 className="s16-page-title">This wallet and referral route has been retired.</h1><p>SMRT16 no longer offers token-purchase, wallet-connection or referral-reward functionality through this website. Historical on-chain contracts are separate and are not changed by this website update.</p><p>Do not send funds or connect a wallet through an old link. Visit the current software and research platform information instead.</p><a className="s16-button s16-button-primary" href="/">Go to the current SMRT16 website</a></div></section></main>
       <Footer />
     </>
   );
