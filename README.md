@@ -12,7 +12,7 @@ This website does not offer token purchases, token sales, wallet connection, ref
 
 ## Legacy on-chain contracts
 
-This repository contains historical DApp and smart-contract interface code. A website rebuild cannot modify or revoke contracts already deployed to a blockchain. Legacy token and referral functionality is not promoted or made available through the current public website. Do not direct users to historical wallet, token-sale or referral routes.
+Historical DApp, wallet and referral interface code has been removed from the active source tree. This repository change cannot modify or revoke any contracts already deployed to a blockchain. Do not direct users to historical wallet, token-sale or referral routes.
 
 ## Corporate and intellectual-property boundaries
 
