@@ -119,7 +119,7 @@ export default function HomePage() {
 
         <section className="s16-contact" id="contact">
           <div className="s16-container s16-contact-inner">
-            <div><p className="s16-eyebrow">LET'S BUILD</p><h2>Have a technology requirement?</h2><p>Contact the SMRT16 team to discuss research, software or security-platform requirements.</p></div>
+            <div><p className="s16-eyebrow">LET&apos;S BUILD</p><h2>Have a technology requirement?</h2><p>Contact the SMRT16 team to discuss research, software or security-platform requirements.</p></div>
             <a className="s16-button s16-button-primary" href="mailto:dev@smrt16.com">Contact SMRT16</a>
           </div>
         </section>
