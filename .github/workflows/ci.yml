@@ -1,0 +1,90 @@
+name: SMRT16 Public Site CI
+
+on:
+  push:
+    branches: [feat/smrt16-legal-platform-rebuild-20261216]
+    paths:
+      - "pages/**"
+      - "components/**"
+      - "styles/**"
+      - "public/**"
+      - "package.json"
+      - "package-lock.json"
+      - "next.config.*"
+      - "eslint.config.*"
+      - ".eslintrc.*"
+      - ".github/workflows/**"
+      - "README.md"
+      - "TERMS.md"
+  pull_request:
+    branches: [master]
+    paths:
+      - "pages/**"
+      - "components/**"
+      - "styles/**"
+      - "public/**"
+      - "package.json"
+      - "package-lock.json"
+      - "next.config.*"
+      - ".github/workflows/**"
+      - "README.md"
+      - "TERMS.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.24.0
+      - name: Install dependencies with frozen npm ci
+        id: install
+        run: |
+          set -euo pipefail
+          npm ci --legacy-peer-deps --no-audit --no-fund 2>&1 | tee install.log
+      - name: Confirm generated lockfile
+        if: steps.install.outcome == 'success'
+        run: test -s package-lock.json
+      - name: Dependency audit (fail on any findings)
+        if: steps.install.outcome == 'success'
+        run: |
+          set +e
+          npm audit --json > audit.json
+          audit_status=$?
+          set -e
+          node -e 'const r = require("./audit.json"); const v = r.metadata?.vulnerabilities; if (!v || typeof v.total !== "number") { console.error("npm audit did not produce a valid report"); process.exit(2); } if (v.total > 0) { console.error(JSON.stringify(v)); process.exit(1); }'
+          test "$audit_status" -eq 0
+      - name: Lint
+        run: |
+          set -euo pipefail
+          npm run lint -- --no-cache 2>&1 | tee lint.log
+      - name: Production build
+        run: |
+          set -euo pipefail
+          npm run build 2>&1 | tee build.log
+      - name: Stage CI evidence
+        if: always()
+        run: |
+          mkdir -p ci-evidence
+          for file in package-lock.json install.log audit.json lint.log build.log; do
+            if [ -f "$file" ]; then cp "$file" ci-evidence/; fi
+          done
+      - name: Upload generated lockfile and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: smrt16-public-site-ci-evidence
+          path: ci-evidence/**
+          if-no-files-found: ignore
+          retention-days: 3
+
