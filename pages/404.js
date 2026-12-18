@@ -1,4 +1,5 @@
 import Head from "next/head";
+import Link from "next/link";
 import Topbar from "../components/Header/Topbar";
 import Footer from "../components/Footer";
 
@@ -13,7 +14,7 @@ export default function PageNotFound() {
             <p className="s16-eyebrow">404 · NOT FOUND</p>
             <h1 className="s16-page-title">This page is not available.</h1>
             <p>The requested page may have moved or may belong to a retired legacy token, wallet or referral feature. Those features are no longer offered through this website.</p>
-            <a className="s16-button s16-button-primary" href="/">Return to SMRT16</a>
+            <Link className="s16-button s16-button-primary" href="/">Return to SMRT16</Link>
           </div>
         </section>
       </main>
