@@ -1,18 +1,18 @@
-import React from "react";
+import Link from "next/link";
 
 export default function Footer() {
   return (
     <footer className="s16-footer">
       <div className="s16-container">
         <div className="s16-footer-main">
-          <a className="s16-brand" href="/" aria-label="SMRT16 home">
+          <Link className="s16-brand" href="/" aria-label="SMRT16 home">
             <span className="s16-brand-mark">S16</span>
             <span className="s16-brand-name">SMRT16<small>TECHNOLOGY & SECURITY</small></span>
-          </a>
+          </Link>
           <div className="s16-footer-links">
-            <a href="/#products">Platforms</a>
-            <a href="/faq">FAQ</a>
-            <a href="/terms">Terms and legal notice</a>
+            <Link href="/#products">Platforms</Link>
+            <Link href="/faq">FAQ</Link>
+            <Link href="/terms">Terms and legal notice</Link>
             <a href="mailto:dev@smrt16.com">Contact</a>
           </div>
         </div>
