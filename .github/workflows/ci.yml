@@ -1,6 +1,19 @@
 name: SMRT16 Public Site CI
 
 on:
+  push:
+    branches: [feat/smrt16-legal-platform-rebuild-20261216]
+    paths:
+      - "pages/**"
+      - "components/**"
+      - "styles/**"
+      - "public/**"
+      - "package.json"
+      - "package-lock.json"
+      - "next.config.*"
+      - ".github/workflows/**"
+      - "README.md"
+      - "TERMS.md"
   pull_request:
     branches: [master]
     paths:
@@ -25,11 +38,11 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22
       - name: Install dependencies
@@ -40,6 +53,10 @@ jobs:
       - name: Confirm generated lockfile
         if: steps.install.outcome == 'success'
         run: test -s package-lock.json
+      - name: Capture dependency audit report
+        if: steps.install.outcome == 'success'
+        continue-on-error: true
+        run: npm audit --json > audit.json || true
       - name: Lint
         run: |
           set -euo pipefail
@@ -52,12 +69,12 @@ jobs:
         if: always()
         run: |
           mkdir -p ci-evidence
-          for file in package-lock.json install.log lint.log build.log; do
+          for file in package-lock.json install.log audit.json lint.log build.log; do
             if [ -f "$file" ]; then cp "$file" ci-evidence/; fi
           done
       - name: Upload generated lockfile and logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: smrt16-public-site-ci-evidence
           path: ci-evidence/**
