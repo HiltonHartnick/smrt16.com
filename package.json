@@ -5,56 +5,19 @@
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
-    "dev-inc": "yarn version --patch && genversion version.js && next dev",
-    "dev-inspect": "NODE_OPTIONS='--inspect' next dev",
-    "build": "genversion version.js && next build",
-    "build-patch": "yarn version --patch && genversion version.js && next build",
-    "build-minor": "yarn version --minor && genversion version.js && next build",
-    "build-major": "yarn version --major && genversion version.js && next build",
+    "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "export": "next build && next export",
-    "deploy-firebase": "next build  && next export && firebase deploy --only hosting"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@emotion/react": "^11.10.5",
-    "@emotion/styled": "^11.10.5",
     "@fontsource/lato": "^4.5.10",
     "@fontsource/plus-jakarta-sans": "^4.5.10",
-    "@mui/icons-material": "^5.11.0",
-    "@mui/lab": "^5.0.0-alpha.114",
-    "@mui/material": "^5.11.2",
-    "@onramper/widget": "^2.2.33",
-    "axios": "^1.2.0",
-    "bootstrap": "^5.2.3",
-    "chart.js": "^4.1.1",
-    "email-validator": "^2.0.4",
-    "ethers": "^5",
-    "lodash": "^4.17.21",
-    "moment": "^2.29.4",
     "next": "15.5.31",
     "react": "18.2.0",
-    "react-bootstrap": "^2.7.0",
-    "react-bootstrap-icons": "^1.8.4",
-    "react-chartjs-2": "^5.1.0",
-    "react-copy-to-clipboard": "^5.1.0",
-    "react-currency-input-field": "^3.6.5",
-    "react-dom": "18.2.0",
-    "react-ga4": "^1.4.1",
-    "react-gravatar": "^2.6.3",
-    "react-hover-video-player": "^9.7.1",
-    "react-markdown": "^8.0.4",
-    "react-qr-code": "^2.0.8",
-    "react-to-print": "^2.14.10",
-    "remark-gfm": "^3.0.1",
-    "sass": "^1.57.1",
-    "swr": "^2.0.0",
-    "use-local-storage": "^2.3.6",
-    "wagmi": "^0.12.0"
+    "react-dom": "18.2.0"
   },
   "devDependencies": {
-    "eslint": "8.35.0",
-    "eslint-config-next": "15.5.31",
-    "genversion": "^3.1.1"
+    "eslint": "8.57.1",
+    "eslint-config-next": "15.5.31"
   }
 }
