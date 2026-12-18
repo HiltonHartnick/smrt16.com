@@ -47,15 +47,11 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22.24.0
-      - name: Install dependencies (frozen npm ci when lockfile exists)
+      - name: Install dependencies with frozen npm ci
         id: install
         run: |
           set -euo pipefail
-          if [ -s package-lock.json ]; then
-            npm ci --legacy-peer-deps --no-audit --no-fund 2>&1 | tee install.log
-          else
-            npm install --legacy-peer-deps --no-audit --no-fund 2>&1 | tee install.log
-          fi
+          npm ci --legacy-peer-deps --no-audit --no-fund 2>&1 | tee install.log
       - name: Confirm generated lockfile
         if: steps.install.outcome == 'success'
         run: test -s package-lock.json
@@ -92,39 +88,3 @@ jobs:
           if-no-files-found: ignore
           retention-days: 3
 
-  persist-lockfile:
-    name: Persist verified dependency lockfile
-    needs: verify
-    if: github.event_name == 'push' && needs.verify.result == 'success'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    concurrency:
-      group: smrt16-public-lockfile-${{ github.ref }}
-      cancel-in-progress: true
-    steps:
-      - name: Checkout feature branch
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ github.ref_name }}
-          persist-credentials: true
-      - name: Download verified CI evidence
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          name: smrt16-public-site-ci-evidence
-          path: ci-evidence
-      - name: Commit lockfile after clean verification
-        run: |
-          set -euo pipefail
-          test -s ci-evidence/package-lock.json
-          cp ci-evidence/package-lock.json package-lock.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          if git diff --cached --quiet; then
-            echo "Verified package-lock.json is already current."
-            exit 0
-          fi
-          git commit -m "build: persist verified npm lockfile"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
