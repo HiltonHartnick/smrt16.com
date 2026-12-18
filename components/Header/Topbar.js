@@ -1,7 +1,6 @@
 import Link from "next/link";
 import React, { useState } from "react";
 
-const intelligenceUrl = "https://intelligence.smrt16.co.za/";
 
 export default function Topbar() {
   const [open, setOpen] = useState(false);
@@ -28,7 +27,7 @@ export default function Topbar() {
           <Link href="/" onClick={closeMenu}>Home</Link>
           <Link href="/#products" onClick={closeMenu}>Platforms</Link>
           <Link href="/#security-firewall" onClick={closeMenu}>Security Firewall</Link>
-          <a href={intelligenceUrl} onClick={closeMenu}>Digital Asset Intelligence</a>
+          <Link href="/#intelligence" onClick={closeMenu}>Digital Asset Intelligence</Link>
           <Link href="/faq" onClick={closeMenu}>FAQ</Link>
           <Link href="/terms" onClick={closeMenu}>Legal</Link>
           <a className="s16-nav-contact" href="mailto:dev@smrt16.com" onClick={closeMenu}>Contact</a>
