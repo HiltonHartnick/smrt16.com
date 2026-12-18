@@ -47,7 +47,7 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22.24.0
-      - name: Install dependencies
+      - name: Install dependencies (frozen npm ci when lockfile exists)
         id: install
         run: |
           set -euo pipefail
