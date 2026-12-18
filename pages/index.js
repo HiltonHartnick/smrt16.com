@@ -1,4 +1,5 @@
 import Head from "next/head";
+import Link from "next/link";
 import Topbar from "../components/Header/Topbar";
 import Footer from "../components/Footer";
 
@@ -7,10 +8,10 @@ const products = [
     id: "intelligence",
     number: "01",
     title: "Digital Asset Intelligence",
-    status: "Preview available",
+    status: "Private preview pending release",
     description: "Read-only blockchain research, transaction inspection, address intelligence and verifiable research artefacts.",
-    href: "https://intelligence.smrt16.co.za/",
-    action: "Open Intelligence",
+    href: "#contact",
+    action: "Request a private preview",
   },
   {
     id: "security-firewall",
@@ -81,7 +82,7 @@ export default function HomePage() {
                   <div className="s16-product-top"><span>{product.number}</span><small>{product.status}</small></div>
                   <h3>{product.title}</h3>
                   <p>{product.description}</p>
-                  <a href={product.href}>{product.action} <span aria-hidden="true">→</span></a>
+                  <Link href={product.href}>{product.action} <span aria-hidden="true">→</span></Link>
                 </article>
               ))}
             </div>
