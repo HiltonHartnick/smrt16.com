@@ -20,13 +20,23 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Collect repository state
+        id: collect
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           mkdir -p .audit
-          gh issue list --repo "$REPO" --state open --limit 100 --json number,title,url,labels > .audit/issues.json
+          if gh issue list --repo "$REPO" --state open --limit 100 --json number,title,url,labels > .audit/issues.json 2>.audit/issues-error.txt; then
+            echo "issues_enabled=true" >> "$GITHUB_OUTPUT"
+          elif grep -qi "repository has disabled issues" .audit/issues-error.txt; then
+            printf '[]\\n' > .audit/issues.json
+            echo "issues_enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Issue tracking is disabled for this repository; the audit will report findings in the workflow summary only." >> "$GITHUB_STEP_SUMMARY"
+          else
+            cat .audit/issues-error.txt >&2
+            exit 1
+          fi
           gh run list --repo "$REPO" --limit 20 --json name,conclusion,status,url,createdAt > .audit/runs.json
 
       - name: Verify OpenAI API secret presence
@@ -51,6 +61,8 @@ jobs:
 
       - name: Generate audit findings
         id: findings
+        run: |
+          ISSUE_TRACKING: ${{ steps.collect.outputs.issues_enabled }}
         run: |
           python3 - <<'PY'
           import json
@@ -81,7 +93,8 @@ jobs:
                   secret_status=f.read().strip()
           except OSError:
               pass
-          lines.extend(["","## GitHub Actions secret verification", "", f"- OPENAI_API_KEY: {secret_status}", "", "This checks presence only; the secret value is never printed.", "", "## Required engineering checks","","- Authentication and authorization integrity","- Supabase RLS and tenant isolation","- SMRT16 edge security and rate limiting","- WAF and threat detection","- POPIA data protection controls","- Build, tests and deployment stability","- Environment variable and secret hygiene","","This report identifies items requiring engineering review. It does not certify that these controls passed."])
+          issue_tracking=os.environ.get("ISSUE_TRACKING", "unknown")
+          lines.extend(["","## GitHub Issues integration", "", f"- Enabled: {issue_tracking}", "", "If disabled, findings remain in this workflow summary and no issue is created.", "", "## GitHub Actions secret verification", "", f"- OPENAI_API_KEY: {secret_status}", "", "This checks presence only; the secret value is never printed.", "", "## Required engineering checks","","- Authentication and authorization integrity","- Supabase RLS and tenant isolation","- SMRT16 edge security and rate limiting","- WAF and threat detection","- POPIA data protection controls","- Build, tests and deployment stability","- Environment variable and secret hygiene","","This report identifies items requiring engineering review. It does not certify that these controls passed."])
           with open(".audit/report.md","w",encoding="utf-8") as f:
               f.write("\n".join(lines))
           needed=bool(counts["P0"] or counts["P1"] or failures)
@@ -90,7 +103,7 @@ jobs:
           PY
 
       - name: Create audit issue when needed
-        if: steps.findings.outputs.needed == 'true'
+        if: steps.findings.outputs.needed == 'true' && steps.collect.outputs.issues_enabled == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
