@@ -30,7 +30,7 @@ jobs:
           if gh issue list --repo "$REPO" --state open --limit 100 --json number,title,url,labels > .audit/issues.json 2>.audit/issues-error.txt; then
             echo "issues_enabled=true" >> "$GITHUB_OUTPUT"
           elif grep -qi "repository has disabled issues" .audit/issues-error.txt; then
-            printf '[]\\n' > .audit/issues.json
+            printf '[]\n' > .audit/issues.json
             echo "issues_enabled=false" >> "$GITHUB_OUTPUT"
             echo "Issue tracking is disabled for this repository; the audit will report findings in the workflow summary only." >> "$GITHUB_STEP_SUMMARY"
           else
