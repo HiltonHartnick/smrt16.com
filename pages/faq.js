@@ -1,97 +1,34 @@
-import { React, useContext, useEffect, useState } from "react";
-import Container from "react-bootstrap/Container";
+import Head from "next/head";
+import Topbar from "../components/Header/Topbar";
+import Footer from "../components/Footer";
 
-import Footer from "../components/Footer.js";
-import Header from "../components/Header/Header.js";
-import Topbar from "../components/Header/Topbar.js";
-
-
-
-import { Card, Col, Row } from "react-bootstrap";
-
-import { SMRT16Context } from "../components/SMRT16Context.js";
-import { Skeleton } from "@mui/material";
-import { Masonry } from "@mui/lab";
-import { useRouter } from "next/router.js";
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import useSWR from "swr";
-import { fetcher, TheData } from "../data/data.js";
-
-
+const faqs = [
+  ["What does SMRT16 provide?", "SMRT16 develops software and informational services across digital-asset intelligence, blockchain research and security technology."],
+  ["Does this website sell SMRT16 tokens?", "No. This website does not offer token purchases, token sales, referral rewards or wallet-connection functionality. Legacy on-chain contracts, if any, are separate from the current software products and are not promoted here."],
+  ["Is Digital Asset Intelligence live?", "A private development preview exists for review. Live Polygon data reads and paid access remain gated until provider configuration, security testing, payment design and compliance review are complete."],
+  ["Does the Security Firewall protect customer websites now?", "No. The Security Firewall is in development. Its edge enforcement service is not yet deployed for customer traffic, and the origin-egress SSRF/DNS-rebinding release gate remains open."],
+  ["Can I pay for subscriptions in cryptocurrency?", "The intended first merchant payment rail is USDT on Polygon for SMRT16 software services. Checkout is not enabled. Do not send cryptocurrency to any address shown in a preview or shared outside an approved, server-generated invoice."],
+  ["Is SMRT16 an exchange, broker or custodian?", "The current product design is limited to software, research and informational services. It is not being relaunched as an exchange, broker, custodian, pooled fund, copy-trading service or investment manager. The final regulatory perimeter remains subject to legal review."],
+  ["What is the relationship between SMRT16 and HRIH Investments?", "SMRT16 and HRIH Investments are separate legal entities. HRIH Investments is intended to participate as a co-founder of a proposed SMRT16 joint venture. The final vehicle, ownership and IP arrangements remain subject to signed documents."],
+  ["Where can I ask a question?", "Email dev@smrt16.com for product and development enquiries."]
+];
 
 export default function FAQPage() {
-    const context = useContext(SMRT16Context);
-    const router = useRouter();
-
-    const { data, errorFaqs } = useSWR(
-        (TheData.APIfaq),
-        fetcher
-      );
-
-    useEffect(()=>{
-        context.SMRT16dispatch({id:"faq"});
-        setHash(router.asPath.split('#')[1]);
-        
-    },[]);
-
-  const [anc, setHash] = useState('')
-
-  const updateHash = (str) => {
-    if (!str) return
-    setHash(str.split('#')[1])
-  }
-
-  useEffect(() => {
-    const onWindowHashChange = () => updateHash(window.location.hash)
-    const onNextJSHashChange = (url) => updateHash(url)
-
-    router.events.on('hashChangeStart', onNextJSHashChange)
-    window.addEventListener('hashchange', onWindowHashChange)
-    window.addEventListener('load', onWindowHashChange)
-    return () => {
-      router.events.off('hashChangeStart', onNextJSHashChange)
-      window.removeEventListener('load', onWindowHashChange)
-      window.removeEventListener('hashchange', onWindowHashChange)
-    }
-  }, [router.asPath, router.events])
-
-
-  
   return (
-
     <>
-      <Header />
-      <Container>
-        <Topbar id="faq" />
-            <h3 className="text-center mb-4 pb-2 text-primary fw-bold">{TheData.faqTitle}</h3>
-            <p className="text-center mb-5">
-                <strong>{TheData.faqSubtitle}</strong>
-            </p>
-            <Row style={{ justifyContent: "space-between" }} >
-                <Col>
-                
-                {data?<>
-                <Masonry columns={{ xs: 1, sm: 2, lg:3, xl:4 }} spacing={2}>
-                    {data.map((item, index) => (
-                        <div key={index} className="no-overflow" id={item.id} title={"#"+item.id} >
-                            <Card style={anc==item.id?{background:"#2C70F433"}:{background:"white"}}>
-                                <Card.Body>
-                                    <Card.Title>{item.question}</Card.Title>
-                                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{item.answer}</ReactMarkdown>
-                                </Card.Body>
-                            </Card>
-
-                        </div>
-                    ))}
-                </Masonry>
-                </>:<>
-                    <Skeleton />
-                </>}
-                </Col>
-            </Row>
-        
-      </Container>
+      <Head><title>FAQ | SMRT16</title><meta name="description" content="Frequently asked questions about SMRT16 software, intelligence and security products." /></Head>
+      <Topbar />
+      <main className="s16-site s16-inner-page">
+        <section className="s16-section">
+          <div className="s16-container">
+            <p className="s16-eyebrow">HELP & INFORMATION</p>
+            <h1 className="s16-page-title">Frequently asked questions</h1>
+            <div className="s16-faq-list">
+              {faqs.map(([question, answer]) => <details key={question} className="s16-faq-item"><summary>{question}</summary><p>{answer}</p></details>)}
+            </div>
+          </div>
+        </section>
+      </main>
       <Footer />
     </>
   );

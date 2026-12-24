@@ -1,41 +1,47 @@
-# Terms and Conditions for SMRT16 Program
+# SMRT16 Website Terms and Product-Boundary Notice
 
-SMRT16 is a decentralized program that operates on the blockchain. It is not a legal entity and it is not an investment project.
+**Status: working draft for South African legal review.** This document is not a signed customer agreement and does not replace legal, tax, privacy or regulatory advice.
 
-SMRT16 is a smart contract-based affiliate program. The smart contract is a self-executing digital contract that is stored on the blockchain. This means that it operates automatically, without the need for intermediaries or human management, and it guarantees that the terms of the contract will be executed as programmed.
+## 1. Website and services
 
-SMRT16 is a way for users to earn rewards for promoting and bringing new users to the program through a referral system.
+This website describes software and informational services developed under SMRT16, including digital-asset intelligence, blockchain research and security technology. Product availability and development status are stated on the website. A preview is not a production-service commitment.
 
-As a smart contract-based program, SMRT16 operates transparently and securely on the blockchain, allowing users to have full control over their participation in the program and their earned rewards.
+## 2. Separate legal entities and proposed joint venture
 
-SMRT16 does not guarantee any specific amount of earnings or rewards. Your earnings will depend on the number of users you refer to the program and their level of participation.
+SMRT16 and HRIH Investments are separate legal entities. HRIH Investments is intended to participate as a co-founder of a proposed SMRT16 joint venture. The final legal vehicle, shareholding, governance, intellectual-property ownership and contribution arrangements remain subject to documentary verification and definitive signed agreements.
 
-smrt16.com is an interface of the decentralized application (dapp) that allows users to interact with the smart contract.
+No statement on this website represents that a proposed joint venture has completed incorporation, that a listing has been approved, or that any JSE listing, valuation or date is guaranteed.
 
-You are responsible for ensuring the security of your crypto wallet and private keys. SMRT16 is not responsible for any loss of funds due to your failure to properly secure your wallet or private keys.
+## 3. Product and regulatory boundaries
 
-You agree to use SMRT16 only for lawful purposes and to comply with all applicable laws and regulations.
+Current product development is focused on software, blockchain data inspection, research, security intelligence and related information services. Unless a separate written agreement and all required approvals state otherwise, the services do not include investment management, personalised investment advice, brokerage, exchange operation, custody of customer assets, pooled investment, copy trading or operation of a token sale or referral-reward programme.
 
-SMRT16 is not responsible for any losses or damages that may occur as a result of your participation in the program.
+The legal and regulatory classification of any future service depends on its actual design and operation and must be reviewed before launch.
 
-You acknowledge and agree that SMRT16 is not responsible for the actions of other users, including the actions of your referrals.
+## 4. Digital assets and legacy contracts
 
-SMRT16 reserves the right to modify these terms and conditions at any time, without prior notice. Your continued participation in the program following any such modifications constitutes your acceptance of the modified terms and conditions.
+This website does not offer SMRT16 token purchases, token sales, referral rewards or wallet-connection functionality. Historical blockchain contracts, if any, are separate from the current products. A website update does not modify, suspend or revoke an on-chain contract. Do not rely on historical token-sale or referral pages, and do not send funds based on legacy links or preview content.
 
-This SMRT16 program is supported by the website smrt16.com, which has been created to provide information about the smart contracts developed and the decentralized application combined into a single project called SMRT16.
+## 5. Payments
 
-All the functions available on smrt16.com are provided "as is" and no investment advice should be found here. The information on this website is for informational purposes only and should not be construed as investment advice.
+Crypto subscription checkout is not currently enabled. The planned first merchant rail is USDT on Polygon for payment of SMRT16 software or research services, subject to legal, tax, accounting, provider and security approval. Never send cryptocurrency unless a live service provides a valid, server-generated invoice through an approved checkout flow. No payment is requested by this preview.
 
-You acknowledge and agree that SMRT16 and smrt16.com are not responsible for any losses or damages that may occur as a result of your reliance on the information provided on this website.
+## 6. Information and availability
 
-smrt16.com do not endorse or recommend any specific investment or investment strategy, and you are solely responsible for making your own investment decisions.
+Blockchain and market information may be incomplete, delayed or unavailable. It is supplied for general informational and technical purposes and is not financial, legal or tax advice. Users remain responsible for their own decisions and for protecting their own credentials and wallets.
 
-smrt16.com reserve the right to modify, suspend, or terminate the website at any time, without prior notice.
+## 7. Security product status
 
-The website and the SMRT16 program may contain links to third-party websites or resources. SMRT16 and smrt16.com are not responsible for the content or availability of these websites or resources, and do not endorse or recommend any products, services, or information available on these websites or resources.
+The SMRT16 Security Firewall is under development. It must not be treated as protecting a website until the enforcement service is deployed, independently tested and expressly activated for that website under a separate service arrangement.
 
-No arbitration is possible for any disputes or issues that may arise in connection with the SMRT16 program or smrt16.com. The smart contract operates automatically, and no outside intervention or arbitration is possible.
+## 8. Third-party services
 
-These terms and conditions constitute the entire agreement between you and SMRT16 with respect to your participation in the program.
+Products may rely on third-party networks, data providers, hosting and software. Their availability, licensing and terms may affect service delivery. Links to third-party sites do not imply endorsement.
 
-By accessing or using the SMRT16 program and/or the smrt16.com website, you agree to abide by these terms and conditions.
+## 9. Contact
+
+For product and website enquiries, contact dev@smrt16.com.
+
+---
+
+Final customer terms, privacy notices, POPIA disclosures, payment terms, refund rules, service levels and regulatory disclosures must be reviewed and approved before commercial launch.
