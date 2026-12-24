@@ -50,7 +50,8 @@ jobs:
         id: install
         run: |
           set -euo pipefail
-          npm ci --legacy-peer-deps --no-audit --no-fund 2>&1 | tee install.log
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --strict-peer-deps 2>&1 | tee lockfile.log
+          npm ci --no-audit --no-fund 2>&1 | tee install.log
       - name: Confirm generated lockfile
         if: steps.install.outcome == 'success'
         run: test -s package-lock.json
@@ -75,7 +76,7 @@ jobs:
         if: always()
         run: |
           mkdir -p ci-evidence
-          for file in package-lock.json install.log audit.json lint.log build.log; do
+          for file in package-lock.json lockfile.log install.log audit.json lint.log build.log; do
             if [ -f "$file" ]; then cp "$file" ci-evidence/; fi
           done
       - name: Upload generated lockfile and logs
