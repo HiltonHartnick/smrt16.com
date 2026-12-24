@@ -44,6 +44,10 @@ export default function HomePage() {
         <meta property="og:description" content="Software, blockchain intelligence and security technology from SMRT16." />
         <meta property="og:url" content="https://smrt16.co.za/" />
         <meta property="og:type" content="website" />
+        <link rel="canonical" href="https://smrt16.co.za/" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="SMRT16 | Technology, Intelligence & Security" />
+        <meta name="twitter:description" content="Software, blockchain intelligence and security technology from SMRT16." />
         <meta name="theme-color" content="#050B14" />
       </Head>
       <Topbar />

@@ -2,7 +2,6 @@ name: SMRT16 Public Site CI
 
 on:
   push:
-    branches: [feat/smrt16-legal-platform-rebuild-20261216]
     paths:
       - "pages/**"
       - "components/**"

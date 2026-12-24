@@ -16,7 +16,16 @@ const faqs = [
 export default function FAQPage() {
   return (
     <>
-      <Head><title>FAQ | SMRT16</title><meta name="description" content="Frequently asked questions about SMRT16 software, intelligence and security products." /></Head>
+      <Head>
+        <title>FAQ | SMRT16</title>
+        <meta name="description" content="Frequently asked questions about SMRT16 software, intelligence and security products." />
+        <meta property="og:title" content="FAQ | SMRT16" />
+        <meta property="og:description" content="Answers about SMRT16 software, intelligence and security products." />
+        <meta property="og:url" content="https://smrt16.co.za/faq" />
+        <meta property="og:type" content="website" />
+        <link rel="canonical" href="https://smrt16.co.za/faq" />
+        <meta name="twitter:card" content="summary" />
+      </Head>
       <Topbar />
       <main className="s16-site s16-inner-page">
         <section className="s16-section">

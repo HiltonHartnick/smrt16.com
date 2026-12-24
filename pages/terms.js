@@ -5,7 +5,11 @@ import Footer from "../components/Footer";
 export default function TermsPage() {
   return (
     <>
-      <Head><title>Terms & Legal Notice | SMRT16</title><meta name="description" content="SMRT16 website terms and product-boundary notice." /></Head>
+      <Head>
+        <title>Terms & Legal Notice | SMRT16</title>
+        <meta name="description" content="SMRT16 website terms and product-boundary notice." />
+        <meta name="robots" content="noindex,nofollow" />
+      </Head>
       <Topbar />
       <main className="s16-site s16-inner-page">
         <section className="s16-section">
@@ -19,11 +23,11 @@ export default function TermsPage() {
             <p>SMRT16 and HRIH Investments are separate legal entities. HRIH Investments is intended to participate as a co-founder of a proposed SMRT16 joint venture. The final legal vehicle, shareholding, governance, intellectual-property ownership and contribution arrangements are subject to documentary verification and definitive signed agreements.</p>
             <p>No statement on this website represents that a proposed joint venture has completed incorporation, that a listing has been approved, or that any JSE listing, valuation or date is guaranteed.</p>
             <h2>3. Nature of the services</h2>
-            <p>Current product development is focused on software, blockchain data inspection, research, security intelligence and related information services. Unless a separate written agreement and required approvals state otherwise, the services do not include investment management, personalised investment advice, brokerage, exchange operation, custody of customer assets, pooled investment, copy trading or operation of a token sale or referral-reward programme.</p>
+            <p>Current product development is focused on software, blockchain data inspection, research, security intelligence and related information services. Unless a separate written agreement and required approvals state otherwise, the services do not include investment management, personalised investment advice, brokerage, exchange operation, custody of customer assets, pooled investment, cryptocurrency trading or mining, copy trading or operation of a token sale or referral-reward programme.</p>
             <h2>4. Digital assets and legacy contracts</h2>
             <p>This website does not offer SMRT16 token purchases, token sales, referral rewards or wallet-connection functionality. Historical blockchain contracts, if any, are separate from the current products. A website rebuild does not modify, suspend or revoke an on-chain contract. Do not rely on historical token-sale or referral pages, and do not send funds based on legacy links or preview content.</p>
             <h2>5. Payments and subscriptions</h2>
-            <p>Crypto subscription checkout is not currently enabled. The planned first merchant rail is USDT on Polygon for payment of SMRT16 software or research services, subject to legal, tax, accounting, provider and security approval. Never send cryptocurrency unless a live service provides a valid, server-generated invoice through an approved checkout flow. No payment is requested by this preview.</p>
+            <p>No subscription checkout is currently enabled. PayPal and Yoco are the planned merchant payment rails, subject to legal, tax, accounting, provider and security approval. No cryptocurrency payment, wallet connection or token purchase is currently enabled or offered. Never send cryptocurrency based on a preview, legacy link or informal request. No payment is requested by this preview.</p>
             <h2>6. Information and availability</h2>
             <p>Blockchain and market information may be incomplete, delayed or unavailable. It is supplied for general informational and technical purposes and is not financial, legal or tax advice. Users remain responsible for their own decisions and for protecting their own credentials and wallets.</p>
             <h2>7. Security product status</h2>
