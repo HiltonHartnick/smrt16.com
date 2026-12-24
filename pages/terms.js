@@ -5,7 +5,11 @@ import Footer from "../components/Footer";
 export default function TermsPage() {
   return (
     <>
-      <Head><title>Terms & Legal Notice | SMRT16</title><meta name="description" content="SMRT16 website terms and product-boundary notice." /></Head>
+      <Head>
+        <title>Terms & Legal Notice | SMRT16</title>
+        <meta name="description" content="SMRT16 website terms and product-boundary notice." />
+        <meta name="robots" content="noindex,nofollow" />
+      </Head>
       <Topbar />
       <main className="s16-site s16-inner-page">
         <section className="s16-section">
