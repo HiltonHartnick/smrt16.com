@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://smrt16.co.za/sitemap.xml
